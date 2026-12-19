@@ -47,3 +47,9 @@ Vault.kt Android Keystore ile üretilen AES anahtarını kullanır. Günlük, pr
 Sohbet belleği en fazla 12 soru tutar. Kayıt değişince veya uygulama etkinliği yeniden oluşturulunca temizlenir. Hedef güncellemesi geçmiş tamamlanma işaretlerini korur. Günlük araması son 50 eşleşmeyi gösterir.
 
 [Sunum akışı ve cihaz kontrolü](SUNUM.md)
+
+## Tarayıcıda deneme
+
+Proje klasöründe `python3 -m http.server 3000 --bind 127.0.0.1 --directory web` komutunu çalıştırıp http://localhost:3000 adresini aç. Python kurulu değilse web klasöründeki index.html dosyasını doğrudan açabilirsin. Dosya olarak açıldığında tarayıcı ayarlarına göre kalıcı kayıt kısıtlanabilir.
+
+İlk açılışta Deniz'in örnek profili yüklenir. Demodan çık düğmesi kişisel profile geçer. Demo değişiklikleri geçicidir. Kişisel kayıtlar yalnızca bu tarayıcının localStorage alanında **şifrelenmeden** tutulur. Hassas veri kullanma. Android ile eşitleme yapılmaz. Profil ekranından yerel kayıtları silebilirsin.

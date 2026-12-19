@@ -64,8 +64,8 @@ function animate(canvas){
  if(!reduced)frame=requestAnimationFrame(draw)
  if(time-last<32)return
  last=time
- const w=canvas.clientWidth,h=canvas.clientHeight,z=Math.min(devicePixelRatio,2),r=Math.min(w*.235,h*.216),t=time*.00025*(e+1)
- canvas.width=w*z;canvas.height=h*z;ctx.scale(z,z);ctx.translate(w/2,h*.39)
+ const w=canvas.clientWidth,h=canvas.clientHeight,z=Math.min(devicePixelRatio,2),r=Math.min(w*.235,h*.19),t=time*.00025*(e+1)
+ canvas.width=w*z;canvas.height=h*z;ctx.scale(z,z);ctx.translate(w/2,h*(h<210?.5:.36))
  const hue=m<3?"#ffafaa":"#6dfbe2",g=ctx.createLinearGradient(-r,-r,r,r)
  g.addColorStop(0,hue);g.addColorStop(.55,"#96bcff");g.addColorStop(1,"#c58aff")
  const glow=ctx.createRadialGradient(0,0,0,0,0,r*1.66)
