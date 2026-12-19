@@ -9,7 +9,7 @@ import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
-enum class Page { HOME, CHAT, STATS, PROFILE, ENTRY, LAB, MAIL, DIARY }
+enum class Page { HOME, CHAT, STATS, PROFILE, ENTRY, LAB, MAIL, DIARY, SIM }
 class MainActivity:Studio() {
     private val vault by lazy { Vault(this) }
     private val today get()=LocalDate.now().toEpochDay()
@@ -80,6 +80,7 @@ class MainActivity:Studio() {
                 Page.MAIL -> mail()
                 Page.LAB -> lab()
                 Page.DIARY -> diary()
+                Page.SIM -> simulate()
             }
         }
         val scroller=ScrollView(this)
@@ -120,6 +121,7 @@ class MainActivity:Studio() {
             action("Karar laboratuvarı") { show(Page.LAB) }
             action("Mektuplar · ${journal.letters.count { it.opens<=today }}") { show(Page.MAIL) }
         }
+        action("Odak simülatörü") { show(Page.SIM) }
         action("Günlüğü aç  ·  ${journal.days.size} kayıt") { show(Page.DIARY) }
         if(journal.days.isEmpty()) action("İkizimi tanımla") { show(Page.PROFILE) }
     }
@@ -269,6 +271,44 @@ class MainActivity:Studio() {
             line("Birlikte gözlenmeleri, birinin diğerine neden olduğunu göstermez.",13)
         }
         action("Günlüğü aç") { show(Page.DIARY) }
+    }
+
+    private fun LinearLayout.simulate() {
+        title("Odak simülatörü")
+        val data=journal.days.filter { it.date<=today }.takeLast(60)
+        line("Uyku, enerji ve etkinliği değiştir. En yakın üç kaydındaki ortalama odağı gör.")
+        if(data.size<5) {
+            line("En az 5 gün gerekiyor. ${5-data.size} kayıt kaldı.")
+            if(!demo) action("21 günlük demoyu aç") { startDemo() }
+            return
+        }
+        fun fmt(n:Double)=String.format(Locale.forLanguageTag("tr"),"%.2f",n)
+        card {
+            val sleep=scale("Uyku (saat)",7,0,24)
+            val energy=scale("Enerji",3)
+            val activity=scale("Etkinlik",1,1,activities.size,activities)
+            action("Senaryoyu hesapla",true) {
+                val q=Scenario(sleep.progress,energy.progress,activities[activity.progress-1])
+                val result=FocusModel.estimate(data,q)!!
+                val details=result.neighbors.joinToString("\n") {
+                    "${date(it.date)} • ${it.activity} • ${it.focus}/5"
+                }
+                AlertDialog.Builder(this@MainActivity).setTitle("Odak tahmini  ${fmt(result.focus)} / 5")
+                    .setMessage("Benzer günler\n$details\n\nGeçmiş örneklerin ortalamasıdır. Geleceği garanti etmez.")
+                    .setPositiveButton("Yeni senaryo",null).show()
+            }
+        }
+        card {
+            tag("MODEL KENDİNİ SINIYOR")
+            val audit=FocusModel.audit(data)
+            if(audit==null) line("8 kayıttan itibaren geçmiş tahminlerin hatası burada görünür.")
+            else {
+                line("${audit.count} gün üzerinden ortalama mutlak hata")
+                line("Benzer günler    ${fmt(audit.error)} puan",17,mint,true)
+                line("Basit ortalama    ${fmt(audit.baseline)} puan",17,lilac,true)
+                line("Düşük hata daha iyi. Her gün için sadece önceki günler kullanıldı. Son 60 kaydın ilk 5 günü başlangıç örneğidir.")
+            }
+        }
     }
 
     private fun LinearLayout.lab() {
