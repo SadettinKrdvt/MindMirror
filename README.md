@@ -4,7 +4,25 @@
 
 Kotlin ile yazılmış, internet izni gerektirmeyen Android bitirme projesi. Kullanıcı günlük tutar, hareketli avatarla etkileşir ve kendi kayıtlarına dayanarak iki farklı senaryoyu karşılaştırır. Uygulama öz değerlendirme içindir. Psikolojik test, tanı ya da profesyonel danışmanlık sunmaz.
 
-## İlk çalıştırma
+## Sunum ve kullanım rehberi
+
+| İhtiyaç | Belge |
+| --- | --- |
+| Beş dakikalık tanıtımı planlamak | [Jüri sunumu](SUNUM.md) |
+| Uygulamayı adım adım denemek | [Ekran akışları](docs/SENARYOLAR.md) |
+| Bir kaydın hangi bileşenlerden geçtiğini göstermek | [Mimari ve veri akışı](docs/MIMARI.md) |
+| Tahmin ve karar puanlarını açıklamak | [Model örnekleri](docs/MODELLER.md) |
+| Testlerin kapsamını ve ölçülen hatayı incelemek | [Doğrulama raporu](docs/TESTLER.md) |
+| Verilerin nerede tutulduğunu öğrenmek | [Gizlilik ve silme](docs/GIZLILIK.md) |
+
+### Mac üzerinde hızlı deneme
+
+1. [Kaynak arşivini indir](https://github.com/SadettinKrdvt/MindMirror/archive/refs/heads/main.zip) ve çıkar.
+2. Finder üzerinden **web → index.html** dosyasını Safari veya Chrome ile aç. Bu deneme için Android Studio gerekmez.
+3. Deniz’in örnek profilinde **Karar laboratuvarı** ekranını aç. Enerjiyi 5 seçip **İki yolu karşılaştır** düğmesine bas. Proje ve mola seçeneklerinin sırasını iki enerji düzeyinde karşılaştır.
+4. **Demodan çık** ile kendi profiline geçebilirsin. Web kayıtları şifrelenmeden tutulduğu için örnek veri kullan.
+
+### Android Studio ile ilk çalıştırma
 
 1. Android Studio Ladybug veya üzeri ile settings.gradle içeren proje kökünü aç. Gradle JDK 17, Android SDK 35 ve Build Tools 35.0.0 kullan.
 2. İlk Gradle eşitlemesi için internet gerekir. Android 8.0 veya üzeri bir telefon ya da emülatör seçip app modülünü çalıştır.
